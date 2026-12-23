@@ -24,7 +24,11 @@ def run(app):
     faulthandler.dump_traceback_later(45,repeat=True,file=diagnostic)
     def checkpoint(name):
         diagnostic.write(name+'\n');diagnostic.flush()
-        os.write(2,('package-check: '+name+'\n').encode())
+        try:
+            os.write(2,('package-check: '+name+'\n').encode())
+        except OSError:
+            # Windowed Windows builds have no attached stderr handle.
+            pass
     checkpoint('construct pet')
     temporary=tempfile.TemporaryDirectory()
     pet=DesktopPetWindow(SettingsStore(Path(temporary.name)/'settings.json'))

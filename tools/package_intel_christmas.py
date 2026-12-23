@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 state=json.loads((ROOT/'deliverables/macos-intel-build-state.json').read_text())
 source=ROOT/state['output_root']/'ChiikawaPet-macOS-x86_64'
+environment=(source/'macos-build-environment.txt').read_text()
+assert state['sha'] in environment, 'Artifact source commit differs from requested build'
 report=json.loads((source/'macos-x86_64-check.json').read_text())
 assert report['architecture']=='x86_64'
 assert all(report[key] for key in ('success','pat_response','santa_hat_all_seven','bubble_does_not_cover_pet','independent_clock','close_keeps_art','settings_open','idle_api_available'))
@@ -30,7 +32,7 @@ with zipfile.ZipFile(source/'ChiikawaPet-macOS-x86_64.zip') as zipped:
 dmg=source/'ChiikawaPet-macOS-x86_64.dmg'
 with dmg.open('rb') as file:file.seek(-512,2);assert file.read(4)==b'koly'
 stage=ROOT/'deliverables/ChiikawaPet-Mac-Intel-Christmas-OnHead';stage.mkdir(exist_ok=True)
-for file in (dmg,source/'macos-x86_64-check.json',ROOT/'packaging/使用说明.html',ROOT/'packaging/使用说明.txt',ROOT/'docs/christmas/worn-on-crown-preview.png'):
+for file in (dmg,source/'macos-x86_64-check.json',source/'macos-build-environment.txt',ROOT/'packaging/使用说明.html',ROOT/'packaging/使用说明.txt',ROOT/'docs/christmas/worn-on-crown-preview.png'):
     shutil.copy2(file,stage/file.name)
 (stage/'SHA256SUMS.txt').write_text('\n'.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name for f in stage.iterdir() if f.is_file() and f.name!='SHA256SUMS.txt')+'\n',encoding='utf-8')
 output=ROOT/'deliverables/ChiikawaPet-Mac-Intel-Christmas-OnHead.zip'

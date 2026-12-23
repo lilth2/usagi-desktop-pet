@@ -42,14 +42,14 @@ def main():
         request_id = os.environ['RECOVERY_ID'] + '-attempt-' + str(attempt)
         api('/actions/workflows/macos-intel-package.yml/dispatches',
             {'ref': os.environ['DISPATCH_REF'],
-             'inputs': {'runner': 'macos-15-intel', 'build_request': request_id}})
+             'inputs': {'runner': 'macos-15-intel', 'build_request': request_id,
+                        'source_sha': os.environ['BUILD_REF']}})
         deadline = time.monotonic() + 120
         run = None
         while time.monotonic() < deadline:
             runs = api('/actions/workflows/macos-intel-package.yml/runs?per_page=30&fresh=' + str(time.time_ns()))
             run = next((r for r in runs['workflow_runs']
-                        if r['display_title'] == 'Intel Mac ' + request_id
-                        and r['head_sha'] == os.environ['BUILD_REF']), None)
+                        if r['display_title'] == 'Intel Mac ' + request_id), None)
             if run:
                 break
             time.sleep(5)
