@@ -4,15 +4,17 @@ from PyQt5.QtCore import Qt,QRectF
 from PyQt5.QtGui import QPixmap,QPainter
 from theme import ASSETS
 
-# Crown attachment, size and tilt on the existing 320px registered canvas.
+# Crown attachment on the registered 320px canvas. The source brim already
+# slopes clockwise; angle 0 retains that rightward tilt. Lying awake needs
+# a separate crown anchor and width; sleep is head-left.
 HATS={
-    'normal':(153,150,132,-20),
-    'office':(151,156,125,-20),
-    'desktop':(159,160,128,-20),
-    'happy':(160,137,127,-20),
-    'late':(158,166,128,8),
-    'late_scene':(159,153,129,-20),
-    'sleep':(160,198,126,-25),
+    'normal':(153,148,132,0),
+    'office':(151,154,125,0),
+    'desktop':(159,158,128,0),
+    'happy':(160,135,127,0),
+    'late':(166,174,122,0),
+    'late_scene':(159,151,129,0),
+    'sleep':(151,198,126,0),
 }
 
 

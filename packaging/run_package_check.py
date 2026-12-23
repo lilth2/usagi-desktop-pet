@@ -6,13 +6,9 @@ from pathlib import Path
 try:
     executable = Path(sys.argv[1]).resolve()
     output = Path(sys.argv[2]).resolve()
-    if sys.platform == 'darwin':
-        # LaunchServices registers/activates the bundle like Finder does. Direct
-        # execution bypasses that lifecycle on newer macOS CI desktops.
-        command = ['open', '-n', '-W', str(executable.parents[2]),
-                   '--args', '--package-check', str(output)]
-    else:
-        command = [str(executable), '--package-check', str(output)]
+    # Use the same native executable entry point as the previously passing
+    # macOS 15 release. The LaunchServices experiment did not fix macOS 26.
+    command = [str(executable), '--package-check', str(output)]
     result = subprocess.run(command, timeout=120)
 except subprocess.TimeoutExpired:
     print('Packaged application check exceeded 120 seconds.', flush=True)

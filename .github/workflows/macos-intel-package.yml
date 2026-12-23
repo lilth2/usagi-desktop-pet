@@ -1,4 +1,5 @@
 name: Build Intel Mac installer
+run-name: Intel Mac ${{ inputs.build_request || github.run_id }}
 on:
   workflow_dispatch:
     inputs:
@@ -9,6 +10,10 @@ on:
           - macos-26-intel
           - macos-15-intel
         default: macos-15-intel
+      build_request:
+        description: Correlation identifier for bounded provisioning retries
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -18,6 +23,13 @@ jobs:
     env:
       MACOSX_DEPLOYMENT_TARGET: '11.0'
     steps:
+      - name: Verify build-machine network
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in github.com api.github.com pypi.org files.pythonhosted.org; do
+            curl --head --location --fail --silent --show-error --connect-timeout 10 --max-time 30 --retry 3 --retry-all-errors "https://$host/" > /dev/null
+          done
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -30,14 +42,26 @@ jobs:
           uname -m | tee -a deliverables/macos-build-environment.txt
           test "$(uname -m)" = x86_64
       - name: Install packaging dependencies
-        run: python -m pip install -r requirements.txt PyInstaller==6.22.3
+        run: python -m pip install --retries 5 --timeout 30 -r requirements.txt PyInstaller==6.22.3
       - name: Build and check Intel app and DMG
         run: bash packaging/build_macos.sh x86_64
       - name: Upload Intel installer and check report
+        id: upload_first
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: ChiikawaPet-macOS-x86_64
           path: deliverables/*
           if-no-files-found: warn
+          retention-days: 30
+      - name: Retry installer and report upload
+        id: upload_retry
+        if: ${{ always() && steps.upload_first.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChiikawaPet-macOS-x86_64
+          path: deliverables/*
+          if-no-files-found: warn
+          overwrite: true
           retention-days: 30
