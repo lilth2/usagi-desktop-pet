@@ -1,4 +1,4 @@
-"""Non-destructive Santa-hat layer; original character pixels remain on top."""
+"""Non-destructive Santa-hat layer; hat brim rests on the forehead without covering facial features."""
 from collections import OrderedDict
 from PyQt5.QtCore import Qt,QRectF
 from PyQt5.QtGui import QPixmap,QPainter
@@ -6,13 +6,13 @@ from theme import ASSETS
 
 # Crown attachment, size and tilt on the existing 320px registered canvas.
 HATS={
-    'normal':(160,130,112,-12),
-    'office':(160,137,108,-12),
-    'desktop':(160,145,108,-12),
-    'happy':(160,122,112,-12),
-    'late':(128,150,112,8),
-    'late_scene':(160,133,110,-12),
-    'sleep':(166,184,100,-20),
+    'normal':(153,150,132,-20),
+    'office':(151,156,125,-20),
+    'desktop':(159,160,128,-20),
+    'happy':(160,137,127,-20),
+    'late':(158,166,128,8),
+    'late_scene':(159,153,129,-20),
+    'sleep':(160,198,126,-25),
 }
 
 
@@ -30,11 +30,11 @@ class SantaCostume:
         painter=QPainter(result);painter.setRenderHint(QPainter.SmoothPixmapTransform)
         x,y,width,angle=HATS[kind]
         height=width*self.hat.height()/self.hat.width()
+        painter.drawPixmap(0,0,base)
         painter.save();painter.translate(x,y);painter.rotate(angle)
         painter.drawPixmap(QRectF(-width*.43,-height*.82,width,height),self.hat,QRectF(self.hat.rect()))
         painter.restore()
-        # Ears, expressions, hands and original props are never painted over.
-        painter.drawPixmap(0,0,base);painter.end()
+        painter.end()
         self.cache[key]=result
         while len(self.cache)>48:self.cache.popitem(last=False)
         return result
