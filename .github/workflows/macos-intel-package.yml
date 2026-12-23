@@ -1,0 +1,37 @@
+name: Build Intel Mac installer
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Intel Mac build machine
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-15-intel
+        default: macos-26-intel
+permissions:
+  contents: read
+jobs:
+  package-intel:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 25
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install packaging dependencies
+        run: python -m pip install -r requirements.txt PyInstaller==6.22.3
+      - name: Build and check Intel app and DMG
+        run: bash packaging/build_macos.sh x86_64
+      - name: Upload Intel installer and check report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChiikawaPet-macOS-x86_64
+          path: deliverables/*
+          if-no-files-found: warn
+          retention-days: 30
