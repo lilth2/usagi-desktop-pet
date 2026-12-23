@@ -1,0 +1,39 @@
+{
+  "source_tests": 79,
+  "hat_placement": [
+    128,
+    150,
+    112,
+    8
+  ],
+  "packaged_code_verified": true,
+  "runtime_check": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "success": true,
+    "images": [
+      "office",
+      "desktop",
+      "happy",
+      "late",
+      "late_scene",
+      "sleep",
+      "normal"
+    ],
+    "independent_clock": true,
+    "pat_response": true,
+    "bubble_does_not_cover_pet": true,
+    "santa_hat_all_seven": true,
+    "close_keeps_art": true,
+    "settings_open": true,
+    "idle_api_available": true,
+    "bubble_size": [
+      138,
+      67
+    ]
+  },
+  "zip": "D:\\study\\product manager\\usagi-desktop-pet\\deliverables\\ChiikawaPet-Windows-Christmas-Fixed.zip",
+  "sha256": "2b46df5aca313dd3fbcaacf0acb0e0e2f791555f14dc0705cf0be5a8ef97c559",
+  "github_upload": false,
+  "macOS_installer": "not built; local Mac build materials provided"
+}
