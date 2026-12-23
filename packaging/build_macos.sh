@@ -28,7 +28,7 @@ cp packaging/使用说明.txt "$bundle/Contents/Resources/使用说明.txt"
 # a Developer ID signature/notarization; the user guide explains first launch.
 codesign --force --deep --sign - "$bundle"
 codesign --verify --deep --strict --verbose=2 "$bundle"
-"$bundle/Contents/MacOS/ChiikawaPet" --package-check "deliverables/macos-${arch}-check.json"
+python packaging/run_package_check.py "$bundle/Contents/MacOS/ChiikawaPet" "deliverables/macos-${arch}-check.json"
 python -c "import json; assert json.load(open('deliverables/macos-${arch}-check.json'))['success']"
 stage="build/ChiikawaPet-macOS-${arch}"
 mkdir -p "$stage"

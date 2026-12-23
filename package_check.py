@@ -1,5 +1,7 @@
 """Optional packaged-app check; isolated config, never touches user settings."""
 import json
+import os
+import faulthandler
 import platform
 import sys
 import tempfile
@@ -17,16 +19,26 @@ def run(app):
     from care import idle_seconds
     output=Path(sys.argv[sys.argv.index('--package-check')+1]).resolve()
     output.parent.mkdir(parents=True,exist_ok=True)
+    diagnostic=output.with_suffix('.progress.log').open('w',encoding='utf-8',buffering=1)
+    faulthandler.enable(file=diagnostic)
+    faulthandler.dump_traceback_later(45,repeat=True,file=diagnostic)
+    def checkpoint(name):
+        diagnostic.write(name+'\n');diagnostic.flush()
+        os.write(2,('package-check: '+name+'\n').encode())
+    checkpoint('construct pet')
     temporary=tempfile.TemporaryDirectory()
     pet=DesktopPetWindow(SettingsStore(Path(temporary.name)/'settings.json'))
     pet._timer.stop();pet._schedule_timer.stop()
     pet._schedule.now=lambda:datetime(2026,10,19,15)
     pet._manual_sprite='normal'
     app.setQuitOnLastWindowClosed(False)
+    checkpoint("show pet")
     pet.show()
+    checkpoint("enter event loop")
     result={'platform':platform.platform(),'architecture':platform.machine(),'success':False}
     def check():
         try:
+            checkpoint('assets')
             assert len(pet._pixmaps)==7 and all(not p.isNull() for p in pet._pixmaps.values())
             assert not pet._costume.hat.isNull()
             for pixmap in pet._pixmaps.values():
@@ -34,9 +46,11 @@ def run(app):
                 assert any(image.pixelColor(x,y).red()>150 and image.pixelColor(x,y).green()<60
                            and image.pixelColor(x,y).blue()<80 and image.pixelColor(x,y).alpha()>200
                            for y in range(20,210,4) for x in range(90,250,4))
+            checkpoint('schedule')
             pet._refresh_schedule()
             deadline=pet._schedule.next_due
             step=pet._schedule.text_step
+            checkpoint('double clicks')
             seen=[]
             for _ in range(7):
                 event=QMouseEvent(QMouseEvent.MouseButtonDblClick,QPointF(60,60),Qt.LeftButton,Qt.LeftButton,Qt.NoModifier)
@@ -46,10 +60,12 @@ def run(app):
             assert set(seen)==set(pet._pixmaps)
             assert pet._care_bubble.active and pet._care_bubble.isVisible()
             assert pet._care_bubble.width()<=168
+            checkpoint('bubble close')
             before=(pet._sprite_kind(),pet._schedule.next_due,pet._schedule.text_step)
             pet._care_bubble.close_button.click()
             assert before==(pet._sprite_kind(),pet._schedule.next_due,pet._schedule.text_step)
             assert deadline==pet._schedule.next_due and step==pet._schedule.text_step
+            checkpoint('render and pat')
             pet._store.data['animation_mode']='reduced'
             pet._fade_started=0
             before_pat=pet.grab().toImage()
@@ -61,12 +77,15 @@ def run(app):
             speech=pet._care_bubble.mask().translated(pet._care_bubble.pos())
             assert character.intersected(speech).isEmpty()
             assert deadline==pet._schedule.next_due and step==pet._schedule.text_step
+            checkpoint('settings')
             pet._show_settings()
             assert pet._settings_dialog.isVisible()
             pet._settings_dialog.close()
+            checkpoint('idle API')
             idle=idle_seconds()
             if sys.platform in ('win32','darwin'):
                 assert idle is not None and idle>=0,'OS idle-time API unavailable'
+            checkpoint('checks complete')
             result.update(success=True,images=seen,independent_clock=True,pat_response=True,
                           bubble_does_not_cover_pet=True,santa_hat_all_seven=True,
                           close_keeps_art=True,settings_open=True,idle_api_available=idle is not None,
@@ -75,6 +94,8 @@ def run(app):
             result['error']=traceback.format_exc()
         finally:
             output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+            checkpoint("cleanup")
+            faulthandler.cancel_dump_traceback_later()
             pet.close();temporary.cleanup()
             app.exit(0 if result['success'] else 1)
     QTimer.singleShot(1200,check)
