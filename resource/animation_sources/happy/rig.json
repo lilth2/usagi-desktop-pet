@@ -1,0 +1,72 @@
+{
+  "face": [
+    160,
+    190,
+    49,
+    28
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      157
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        160,
+        242
+      ],
+      "radius": [
+        36,
+        21
+      ],
+      "idle": 0.8,
+      "interact": 1.1,
+      "happy": 1.4
+    },
+    {
+      "name": "arm-left",
+      "center": [
+        99,
+        225
+      ],
+      "radius": [
+        12,
+        13
+      ],
+      "idle": 0.05,
+      "interact": 1.8,
+      "happy": 2.8,
+      "pivot": [
+        116,
+        226
+      ]
+    },
+    {
+      "name": "arm-right",
+      "center": [
+        222,
+        225
+      ],
+      "radius": [
+        13,
+        13
+      ],
+      "idle": 0.05,
+      "interact": 2.8,
+      "happy": 2.8,
+      "pivot": [
+        205,
+        225
+      ]
+    }
+  ],
+  "source": "resource/runtime/happy.png",
+  "source_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

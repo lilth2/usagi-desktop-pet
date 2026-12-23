@@ -1,0 +1,22 @@
+{
+  "version": "1.02",
+  "windows_verified": true,
+  "macos_verified": false,
+  "files": [
+    {
+      "file": "deliverables\\1.02-new-art\\ChiikawaPet-Windows-1.02.zip",
+      "bytes": 46728367,
+      "sha256": "f12686212667ae695b276a5c81de02b1f7c460595447004b550ae41b87a657bd"
+    },
+    {
+      "file": "deliverables\\1.02-new-art\\Chiikawa-Transparent-PNGs.zip",
+      "bytes": 3825153,
+      "sha256": "b9f40cdfd716e185aba1e8812daa63f15012b00c902c8a8ca13c71a9fe7f450b"
+    },
+    {
+      "file": "deliverables\\1.02-new-art\\windows\\ChiikawaPet-Windows-1.02-Setup.exe",
+      "bytes": 46987779,
+      "sha256": "5c262241096ebbe2f974a5861aba28207a66d15dfc86ddd1edfca90e75841082"
+    }
+  ]
+}

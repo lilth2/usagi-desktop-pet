@@ -48,7 +48,7 @@ class DesktopTests(unittest.TestCase):
         self.assertTrue(b.windowFlags() & Qt.WindowDoesNotAcceptFocus)
         QTest.mouseClick(b.close_button,Qt.LeftButton);self.assertFalse(b.isVisible())
 
-    def test_transparent_topmost_assets_and_missing_fallback(self):
+    def test_transparent_topmost_assets_and_explicit_missing_error(self):
         self.assertTrue(self.pet.testAttribute(Qt.WA_TranslucentBackground))
         self.assertTrue(self.pet.windowFlags() & Qt.WindowStaysOnTopHint)
         self.assertEqual(self.pet.width(),120)
@@ -57,10 +57,9 @@ class DesktopTests(unittest.TestCase):
             from shutil import copyfile
             from theme import ASSETS
             copyfile(ASSETS/'normal.png',Path(t)/'normal.png')
-            with patch('desktop_pet.ASSETS',Path(t)):
+            from character_assets import AssetError
+            with patch('desktop_pet.ASSETS',Path(t)), self.assertRaisesRegex(AssetError,'新角色素材缺失'):
                 self.pet._load_pixmap()
-            self.assertEqual(len(self.pet._asset_warnings),6)
-            self.assertFalse(self.pet._pixmaps['sleep'].isNull())
 
     def test_long_bounded_walk_reverses(self):
         self.pet._appearance='normal';self.pet._enter_walk();directions=set()

@@ -1,0 +1,60 @@
+{
+  "face": [
+    158,
+    198,
+    45,
+    24
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      171
+    ],
+    [
+      82,
+      222,
+      215,
+      283
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        218,
+        239
+      ],
+      "radius": [
+        12,
+        22
+      ],
+      "idle": 0.7,
+      "interact": 1.0,
+      "happy": 1.2
+    },
+    {
+      "name": "arm-right",
+      "center": [
+        211,
+        247
+      ],
+      "radius": [
+        10,
+        9
+      ],
+      "idle": 0.05,
+      "interact": 1.0,
+      "happy": 1.2,
+      "pivot": [
+        221,
+        238
+      ]
+    }
+  ],
+  "source": "resource/runtime/desktop.png",
+  "source_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

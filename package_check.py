@@ -17,6 +17,8 @@ def run(app):
     from desktop_pet import DesktopPetWindow
     from schedule import SettingsStore
     from care import idle_seconds
+    from character_assets import CHARACTER_ASSETS, MANIFEST, ASSETS
+    import hashlib
     output=Path(sys.argv[sys.argv.index('--package-check')+1]).resolve()
     output.parent.mkdir(parents=True,exist_ok=True)
     diagnostic=output.with_suffix('.progress.log').open('w',encoding='utf-8',buffering=1)
@@ -43,20 +45,18 @@ def run(app):
     def check():
         try:
             checkpoint('assets')
-            assert len(pet._pixmaps)==7 and all(not p.isNull() for p in pet._pixmaps.values())
-            assert not pet._costume.hat.isNull()
+            assert set(pet._pixmaps)=={a['id'] for a in CHARACTER_ASSETS}
+            assert all(not p.isNull() for p in pet._pixmaps.values())
             for pixmap in pet._pixmaps.values():
                 image=pixmap.toImage()
-                assert any(image.pixelColor(x,y).red()>150 and image.pixelColor(x,y).green()<60
-                           and image.pixelColor(x,y).blue()<80 and image.pixelColor(x,y).alpha()>200
-                           for y in range(20,210,4) for x in range(90,250,4))
+                assert image.hasAlphaChannel() and image.pixelColor(0,0).alpha()==0
             checkpoint('schedule')
             pet._refresh_schedule()
             deadline=pet._schedule.next_due
             step=pet._schedule.text_step
             checkpoint('double clicks')
             seen=[]
-            for _ in range(7):
+            for _ in CHARACTER_ASSETS:
                 event=QMouseEvent(QMouseEvent.MouseButtonDblClick,QPointF(60,60),Qt.LeftButton,Qt.LeftButton,Qt.NoModifier)
                 app.sendEvent(pet,event)
                 seen.append(pet._sprite_kind())
@@ -91,7 +91,9 @@ def run(app):
                 assert idle is not None and idle>=0,'OS idle-time API unavailable'
             checkpoint('checks complete')
             result.update(success=True,images=seen,independent_clock=True,pat_response=True,
-                          bubble_does_not_cover_pet=True,santa_hat_all_seven=True,
+                          bubble_does_not_cover_pet=True,new_assets_only=True,
+                          asset_version=MANIFEST['version'],
+                          manifest_sha256=hashlib.sha256((ASSETS/'manifest.json').read_bytes()).hexdigest(),
                           close_keeps_art=True,settings_open=True,idle_api_available=idle is not None,
                           bubble_size=[pet._care_bubble.width(),pet._care_bubble.height()])
         except Exception:

@@ -1,0 +1,9 @@
+{
+  "factor": "1.25",
+  "success": true,
+  "edge_cases": 28,
+  "device_pixel_ratio": 2.5,
+  "logical_dpi": 96.0,
+  "multi_monitor_hardware_tested": false,
+  "system_scaling_changed": false
+}

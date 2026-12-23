@@ -1,4 +1,5 @@
 """Single source of character eligibility and default companion copy."""
+from character_assets import CHARACTER_ASSETS
 
 CORE_MESSAGES = {
     'morning': '早上好呀 新的一天，我陪着你。',
@@ -26,17 +27,6 @@ AUXILIARY_MESSAGES = {
     'afternoon': [CARE_MESSAGES[i] for i in (1, 5, 8)],
     'evening': [CARE_MESSAGES[i] for i in (3, 6, 7)] + ['轻轻碰到你啦，我在好好休息，也陪着你。'],
 }
-
-# The rule key is evaluated by Schedule; IDs also drive loading and round order.
-CHARACTER_ASSETS = (
-    {'id': 'normal', 'rule': 'ordinary'},
-    {'id': 'office', 'rule': 'ordinary'},
-    {'id': 'desktop', 'rule': 'ordinary'},
-    {'id': 'happy', 'rule': 'ordinary'},
-    {'id': 'late', 'rule': 'late'},
-    {'id': 'late_scene', 'rule': 'late'},
-    {'id': 'sleep', 'rule': 'sleep'},
-)
 
 TEXT_ROTATION = ('primary', 'auxiliary')
 

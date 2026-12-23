@@ -1,0 +1,149 @@
+{
+  "commit": "1da9b87efe1f0ae60f39b8aee64101fec9b06d1a",
+  "requested_directory": "D:\\study\\product manager\\usagi-desktop-pet\\resource",
+  "requested_directory_exists": false,
+  "candidate_files": [
+    {
+      "file": "微信图片_20261223173926_133_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "62532a19d2acb7d4e303eee0b2341b1ebbc4c97d155ebfb9b212d56656aaf662",
+      "provisional_id": "late_scene",
+      "visual_usage": "深夜初始外观：背身角色",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173927_134_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "2a6891c47c8e80d3636ad93765dc866aca1efb6388e4c26b2eb3d5a636f5e8df",
+      "provisional_id": "normal",
+      "visual_usage": "普通初始外观：站立",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173928_135_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "5612ab4044ae741291a9ec51fa7dc5f935602a84b9f9eec11dd4b1620b2a4d0b",
+      "provisional_id": "office",
+      "visual_usage": "普通外观：电脑和键盘",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173929_136_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "26ce036a8c8cbdbfd58c70495e97866ea28ed36386c42201526ef307d6fb7b94",
+      "provisional_id": "sleep",
+      "visual_usage": "睡眠初始外观：闭眼卧姿与枕头",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173929_137_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "8c29f210a56876b01082026603f2999222066627ddb85dc4d4c281aa85663c3e",
+      "provisional_id": "desktop",
+      "visual_usage": "普通外观：笔记本电脑",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173930_138_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "50d9af26e0898782c195320594371c7d9a10fa0e89b28508d64768f8bbb70357",
+      "provisional_id": "happy",
+      "visual_usage": "普通外观：开心举手",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    },
+    {
+      "file": "微信图片_20261223173931_139_73.jpg",
+      "format": "JPEG",
+      "size": [
+        1280,
+        1280
+      ],
+      "mode": "RGB",
+      "alpha": false,
+      "sha256": "1548f0b0f710455b73ab0e0573b750ea39f88eb86f293a9d470b69aef68aa2d8",
+      "provisional_id": "late",
+      "visual_usage": "深夜初始外观：躺着看手机",
+      "notes": "白底、角落文字、已经戴帽；不抠图、不重画、不覆盖。是否为目标素材等待用户确认。"
+    }
+  ],
+  "duplicate_files": 0,
+  "status": "等待素材位置及透明背景处理约束确认；未替换运行素材",
+  "existing_features": {
+    "implemented": [
+      "启动与菜单退出",
+      "透明置顶窗口",
+      "单击摸摸头与爱心",
+      "双击全清单轮播及独立关怀语",
+      "拖拽缩小和释放恢复",
+      "30像素范围散步",
+      "整图、身体与减少动画",
+      "分时问候与五分钟调度",
+      "睡眠免打扰",
+      "离线活动关怀提醒",
+      "气泡跟随/关闭/长文滚动",
+      "设置保存、备份与旧字段兼容",
+      "按屏幕可用区域定位与Qt高DPI支持"
+    ],
+    "not_implemented": [
+      "托盘",
+      "开机启动",
+      "用户可调缩放",
+      "鼠标穿透开关",
+      "AI聊天/停止生成/聊天历史",
+      "通用任务定时提醒管理"
+    ],
+    "hardware_unverified": [
+      "跨真实显示器与混合DPI",
+      "真实休眠唤醒"
+    ]
+  },
+  "confirmed_rules": [
+    "启动按时间选择素材；手动和五分钟轮播均遍历全部，不恢复旧版时段限制",
+    "关闭气泡不换图、不推进文案、不重置时钟",
+    "旧自定义设置与原创问候保持",
+    "新图已有帽子，不能继续叠旧帽；新图不能使用旧身体图集"
+  ],
+  "known_conflicts": [
+    "resource目录不存在，不能把根目录候选图擅自认定为指定素材",
+    "JPG无Alpha；禁止重新抠图与透明角色外观无法同时满足，需确定素材来源",
+    "README和设置中仍有固定7张、旧编号和全合规素材字样；实际手动轮播已不限制时段",
+    "当前资源缺失回退normal；新版需显式报错且不能落到旧图",
+    "托管macos-15-intel不能锁定历史15.7.9补丁版本"
+  ]
+}

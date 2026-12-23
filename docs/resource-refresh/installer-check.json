@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "private_config_read_by_test": false,
+  "test_directory": "D:\\study\\product manager\\usagi-desktop-pet\\deliverables\\1.02-new-art\\install-test",
+  "install_exit_code": 0,
+  "installed_executable_matches_build": true,
+  "bundled_guide_matches": true,
+  "installed_app_exit_code": 0,
+  "uninstall_exit_code": 0
+}

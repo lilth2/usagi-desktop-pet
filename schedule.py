@@ -8,6 +8,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from companion_config import CORE_MESSAGES, AUXILIARY_MESSAGES, CHARACTER_ASSETS, TEXT_ROTATION
+from character_assets import DEFAULT_ASSET
 
 DEFAULTS = {
  'walking_enabled': True, 'care_enabled': True,
@@ -71,7 +72,8 @@ def validate(data):
     for key in ('walking_enabled','care_enabled','greetings_enabled','appearance_enabled','nap_enabled'):
         if not isinstance(data[key],bool): raise ValueError('开关配置必须为布尔值：'+key)
     if not isinstance(data['greeted'],dict): raise ValueError('问候记录格式不正确。')
-    if data['late_variant'] not in ('rotate','late','late_scene'): raise ValueError('深夜素材配置不正确。')
+    if data['late_variant'] not in {'rotate','late','late_scene'} | {a['id'] for a in CHARACTER_ASSETS if a['rule']=='late'}:
+        raise ValueError('深夜素材配置不正确。')
     greetings=data['greetings']
     if not greetings: raise ValueError('至少需要一个问候时段。')
     ids=set()
@@ -167,14 +169,17 @@ class Schedule:
     def allowed_assets(self,now=None):
         appearance=self.appearance(now)
         rules={'sleep'} if appearance=='sleep' else {'ordinary','late'} if appearance=='late' else {'ordinary'}
-        return tuple(asset['id'] for asset in CHARACTER_ASSETS if asset['rule'] in rules)
+        return tuple(asset['id'] for asset in CHARACTER_ASSETS if asset['rule'] in rules) or (DEFAULT_ASSET,)
 
     def initial_asset(self):
         if self.appearance()=='late':
             variant=self.store.data['late_variant']
+            late=tuple(a['id'] for a in CHARACTER_ASSETS if a['rule']=='late')
+            if not late:
+                return DEFAULT_ASSET
             if variant=='rotate':
-                return 'late' if self.now().date().toordinal()%2 else 'late_scene'
-            return variant
+                return late[(self.now().date().toordinal()+1)%len(late)]
+            return variant if variant in late else late[0]
         return self.allowed_assets()[0]
 
     def poll(self,clock=None):

@@ -1,17 +1,16 @@
 # Project guide
 
-This is the existing PyQt5 desktop pet, reskinned to Chiikawa. Do not replace it with a demo or restore retired chat/legacy-character fallbacks.
+Existing PyQt5 Chiikawa pet. Preserve the application, local features, data compatibility and four verbatim core greetings. Do not restore retired AI chat or legacy art fallbacks.
 
-- desktop_pet.py: native transparent/topmost pet, drag, bounded walk, message queue and state transition painting.
-- care.py: local Windows idle-time sampling and care clock; ten default messages and non-activating bubble.
-- schedule.py: separate greeting and appearance schedules, validated local config, backups and persisted greeting deduplication.
-- settings_ui.py: native resizable settings tabs and development-only time preview.
-- theme.py, pet_menu.py: shared resource identity and visual styling.
-- assets/chiikawa/processed/: runtime art only; no legacy-character resource fallback.
-- tools/prepare_assets.py: deterministic documented crops and masks. Original photos remain untouched.
-- tests/: scheduling and native Qt integration tests with isolated configuration files.
-
-Run tests with python -m unittest discover -s tests -v. Build with build.ps1. See docs/chiikawa/验收报告.md for feature inventory, asset mappings and verification limitations. Files under docs/superpowers/ are the original historical plans, not the current architecture.
-
-- body_animation.py plays pre-baked true-alpha atlases with a two-atlas LRU cache. Keep body playback independent of whole-pet transforms.
-- tools/author_body_animation.py and animation_sources/*/rig.json are editable continuous-mesh authoring sources; see docs/body-animation/交付报告.md.
+- character_assets.py and resource/runtime/manifest.json: sole runtime identity and asset registry. Count is manifest driven.
+- resource/originals and root JPG files: user originals, never overwrite or bundle.
+- resource/cutouts: approved alpha extraction outputs; resource/animation_sources: current rigs.
+- tools/prepare_resource_art.py and tools/bake_resource_animation.py: current registration and new-art mesh pipeline.
+- assets/chiikawa/processed and costume.py: historical backups only. New pictures already wear hats; never overlay old hats or load old atlases.
+- desktop_pet.py: native transparent/topmost pet, drag, bounded walking, independent image/text/bubble/scheduler state.
+- care.py: offline idle clock and non-activating following bubble. schedule.py/settings_ui.py: local schedules and compatible settings.
+- body_animation.py: new-source SHA validation, two-atlas LRU; body animation remains separate from whole-window effects.
+- build.ps1 and packaging/: resource/runtime only; version1.0.2 outputs under deliverables/1.02-new-art; retain old installers.
+- tests use isolated configuration. Never inspect or bundle personal settings, API keys or chat records.
+- Run tests with .venv/Scripts/python -m unittest discover -s tests -v.
+- Current verification is docs/resource-refresh/. Historical reports do not certify this version. macOS/hardware checks must be marked unverified if not actually executed.

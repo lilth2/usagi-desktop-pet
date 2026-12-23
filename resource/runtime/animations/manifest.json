@@ -1,0 +1,196 @@
+{
+  "normal": {
+    "idle": {
+      "file": "normal-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd"
+    },
+    "interact": {
+      "file": "normal-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd"
+    },
+    "happy": {
+      "file": "normal-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd"
+    },
+    "walk": {
+      "file": "normal-walk.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": true,
+      "source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd"
+    }
+  },
+  "office": {
+    "idle": {
+      "file": "office-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3"
+    },
+    "interact": {
+      "file": "office-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3"
+    },
+    "happy": {
+      "file": "office-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3"
+    }
+  },
+  "desktop": {
+    "idle": {
+      "file": "desktop-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba"
+    },
+    "interact": {
+      "file": "desktop-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba"
+    },
+    "happy": {
+      "file": "desktop-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba"
+    }
+  },
+  "happy": {
+    "idle": {
+      "file": "happy-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243"
+    },
+    "interact": {
+      "file": "happy-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243"
+    },
+    "happy": {
+      "file": "happy-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243"
+    }
+  },
+  "late": {
+    "idle": {
+      "file": "late-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810"
+    },
+    "interact": {
+      "file": "late-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810"
+    },
+    "happy": {
+      "file": "late-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810"
+    }
+  },
+  "late_scene": {
+    "idle": {
+      "file": "late_scene-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 4.0,
+      "loop": true,
+      "source_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749"
+    },
+    "interact": {
+      "file": "late_scene-interact.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749"
+    },
+    "happy": {
+      "file": "late_scene-happy.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 1.6,
+      "loop": false,
+      "source_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749"
+    }
+  },
+  "sleep": {
+    "idle": {
+      "file": "sleep-idle.png",
+      "count": 32,
+      "columns": 8,
+      "size": 320,
+      "duration": 6.0,
+      "loop": true,
+      "source_sha256": "2a1a40629deaa59b0d956623cf47c4dda4b7db04ff24067ddae6b1b40d110694"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "face": [
+    150,
+    230,
+    49,
+    24
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      190
+    ],
+    [
+      30,
+      255,
+      172,
+      283
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        211,
+        248
+      ],
+      "radius": [
+        24,
+        16
+      ],
+      "idle": 0.8,
+      "interact": 0.8,
+      "happy": 0.8
+    }
+  ],
+  "source": "resource/runtime/sleep.png",
+  "source_sha256": "2a1a40629deaa59b0d956623cf47c4dda4b7db04ff24067ddae6b1b40d110694",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

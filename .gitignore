@@ -34,3 +34,7 @@ docs/chiikawa/*first.png
 
 deliverables/
 .packaging-tools/
+
+# User originals and non-runtime backups are never published or bundled.
+resource/originals/
+/微信图片_*.jpg

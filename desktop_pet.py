@@ -15,7 +15,7 @@ from pet_menu import PetMenu
 from theme import NAME, resource, ASSETS
 from schedule import SettingsStore, Schedule
 from body_animation import BodyAnimations
-from costume import SantaCostume
+from character_assets import DEFAULT_ASSET, AssetError
 from companion_config import CHARACTER_ASSETS, ImageRotation
 
 from PyQt5.QtWidgets import QApplication, QMainWindow, QAction
@@ -138,7 +138,6 @@ class DesktopPetWindow(QMainWindow):
         self._manual_sprite = self._schedule.initial_asset()
         self._image_rotation = ImageRotation()
         self._body_animations = BodyAnimations()
-        self._costume = SantaCostume()
         self._gesture_started = 0
         self._gesture_clip = 'interact'
         self._pat_started = None
@@ -156,6 +155,7 @@ class DesktopPetWindow(QMainWindow):
         self._fade_from = None
         self._menu_open = False
         self._load_pixmap()
+        self._asset_warnings.extend(self._body_animations.warnings)
         self._last_pixmap = self._current_pixmap()
         self._setup_window()
         self._setup_state()
@@ -168,7 +168,7 @@ class DesktopPetWindow(QMainWindow):
         self._care_bubble.dismissed.connect(self._bubble_finished)
         self._care_bubble.user_closed.connect(self._dismiss_greeting)
         self.setWindowTitle(NAME + ' · 桌宠')
-        self.setWindowIcon(QIcon(str(resource('normal'))))
+        self.setWindowIcon(QIcon(str(resource(DEFAULT_ASSET))))
         self._schedule_timer = QTimer(self)
         self._schedule_timer.timeout.connect(self._refresh_schedule)
         self._schedule_timer.start(1000)
@@ -309,15 +309,12 @@ class DesktopPetWindow(QMainWindow):
         self._pixmaps = {}
         for asset in CHARACTER_ASSETS:
             kind = asset['id']
-            path = ASSETS / (kind + '.png')
+            path = resource(kind, ASSETS)
             pixmap = QPixmap(str(path))
             if pixmap.isNull():
-                self._asset_warnings.append('吉伊卡哇素材缺失：' + path.name)
-                pixmap = QPixmap(str(resource('normal')))
-            if pixmap.isNull():
-                raise RuntimeError('普通吉伊卡哇素材缺失，无法启动：' + str(resource('normal')))
-            self._pixmaps[kind] = self._costume.decorate(pixmap,kind)
-        self._pixmap_idle = self._pixmaps['normal']
+                raise AssetError('新吉伊卡哇素材损坏或无法解码：' + str(path))
+            self._pixmaps[kind] = pixmap
+        self._pixmap_idle = self._pixmaps[DEFAULT_ASSET]
         # Keep state hooks compatible; no legacy GIFs are loaded.
         self._movie_walk = None
         self._movie_grabbed = None
@@ -344,7 +341,7 @@ class DesktopPetWindow(QMainWindow):
         else:
             clip = 'walk' if self._state == PetState.WALK and self._body_animations.metadata(kind,'walk') else 'idle'
             frame = self._body_animations.frame(kind,clip,time.monotonic()-self._animation_started)
-        return self._costume.decorate(frame,kind) if frame is not None else self._current_pixmap()
+        return frame if frame is not None else self._current_pixmap()
 
     def mouseDoubleClickEvent(self, event):
         if event.button() != Qt.LeftButton:
@@ -725,7 +722,7 @@ def main():
     if '--package-check' in sys.argv:
         from package_check import run
         sys.exit(run(app))
-    app.setWindowIcon(QIcon(str(resource('normal'))))
+    app.setWindowIcon(QIcon(str(resource(DEFAULT_ASSET))))
     app.setQuitOnLastWindowClosed(True)
     pet = DesktopPetWindow()
     pet.show()

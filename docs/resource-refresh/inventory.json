@@ -1,0 +1,361 @@
+{
+  "asset_version": "1.0.2",
+  "files": [
+    {
+      "id": "normal",
+      "label": "站立吉伊卡哇",
+      "rule": "ordinary",
+      "original": {
+        "filename": "微信图片_20261223173927_134_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      "registration": {
+        "head_box": [
+          356,
+          480,
+          875,
+          875
+        ],
+        "visible_bounds": [
+          356,
+          354,
+          950,
+          1054
+        ],
+        "scale": 0.2697495183044316,
+        "offset": [
+          90,
+          91
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd"
+    },
+    {
+      "id": "office",
+      "label": "桌面电脑与键盘",
+      "rule": "ordinary",
+      "original": {
+        "filename": "微信图片_20261223173928_135_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      "registration": {
+        "head_box": [
+          405,
+          415,
+          978,
+          875
+        ],
+        "visible_bounds": [
+          130,
+          238,
+          1068,
+          1031
+        ],
+        "scale": 0.2443280977312391,
+        "offset": [
+          23,
+          86
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3"
+    },
+    {
+      "id": "desktop",
+      "label": "笔记本电脑",
+      "rule": "ordinary",
+      "original": {
+        "filename": "微信图片_20261223173929_137_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      "registration": {
+        "head_box": [
+          380,
+          590,
+          900,
+          983
+        ],
+        "visible_bounds": [
+          360,
+          350,
+          1023,
+          1057
+        ],
+        "scale": 0.2692307692307692,
+        "offset": [
+          85,
+          90
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba"
+    },
+    {
+      "id": "happy",
+      "label": "开心举手",
+      "rule": "ordinary",
+      "original": {
+        "filename": "微信图片_20261223173930_138_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          254
+        ]
+      },
+      "registration": {
+        "head_box": [
+          372,
+          555,
+          875,
+          860
+        ],
+        "visible_bounds": [
+          366,
+          333,
+          1020,
+          1058
+        ],
+        "scale": 0.2783300198807157,
+        "offset": [
+          88,
+          78
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243"
+    },
+    {
+      "id": "late",
+      "label": "躺着看手机",
+      "rule": "late",
+      "original": {
+        "filename": "微信图片_20261223173931_139_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1448,
+          1086
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      "registration": {
+        "head_box": [
+          420,
+          400,
+          1000,
+          880
+        ],
+        "visible_bounds": [
+          205,
+          140,
+          1171,
+          979
+        ],
+        "scale": 0.2413793103448276,
+        "offset": [
+          38,
+          77
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810"
+    },
+    {
+      "id": "late_scene",
+      "label": "背身吉伊卡哇",
+      "rule": "late",
+      "original": {
+        "filename": "微信图片_20261223173926_133_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ]
+      },
+      "registration": {
+        "head_box": [
+          341,
+          470,
+          900,
+          900
+        ],
+        "visible_bounds": [
+          260,
+          388,
+          900,
+          1052
+        ],
+        "scale": 0.2504472271914132,
+        "offset": [
+          70,
+          114
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749"
+    },
+    {
+      "id": "sleep",
+      "label": "抱枕睡觉",
+      "rule": "sleep",
+      "original": {
+        "filename": "微信图片_20261223173929_136_73.jpg",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1280
+        ],
+        "alpha": false
+      },
+      "original_unchanged": true,
+      "transparent_output": {
+        "format": "PNG",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          254
+        ]
+      },
+      "registration": {
+        "head_box": [
+          450,
+          355,
+          1090,
+          780
+        ],
+        "visible_bounds": [
+          240,
+          158,
+          1248,
+          895
+        ],
+        "scale": 0.21875,
+        "offset": [
+          44,
+          119
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      },
+      "included": true,
+      "body_source_sha256": "2a1a40629deaa59b0d956623cf47c4dda4b7db04ff24067ddae6b1b40d110694"
+    }
+  ],
+  "duplicates": [],
+  "excluded": [],
+  "originals_bundled": false,
+  "background_edit_authorized_by_latest_user_request": true,
+  "extraction_method": "built-in image_gen background-extraction; generated alpha retained; proportional runtime registration only",
+  "limitation": "图像工具抠图有边缘重采样，不宣称逐像素无损剪切；未要求改变表情或生成动作。"
+}

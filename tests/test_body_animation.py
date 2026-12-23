@@ -24,14 +24,14 @@ class BodyAssetTests(unittest.TestCase):
                 self.assertEqual(im.mode,'RGBA');self.assertEqual(im.size,(320,320))
                 alpha=np.asarray(im)[:,:,3]
                 self.assertEqual(int(alpha[0,0]),0)
-                self.assertGreater(int((alpha==255).sum()),1000)
+                self.assertGreater(int((alpha>=250).sum()),1000)  # >=98% opaque interiors from extracted RGBA
                 self.assertGreater(int((alpha==0).sum()),40000)
                 self.assertEqual(im.getbbox()[3],280)
 
     def test_gesture_endpoints_and_facial_features(self):
         for kind in ('office','desktop','happy','late_scene'):
             with self.subTest(kind=kind):
-                folder=ROOT/'assets/chiikawa/animation_sources'/kind
+                folder=ROOT/'resource/animation_sources'/kind
                 rig=json.loads((folder/'rig.json').read_text(encoding='utf-8'))
                 atlas=Image.open(ASSETS/'animations'/f'{kind}-happy.png')
                 first=np.asarray(atlas.crop((0,0,320,320)))
@@ -44,7 +44,7 @@ class BodyAssetTests(unittest.TestCase):
 
     def test_local_mesh_has_no_foldovers(self):
         for kind in ('office','desktop','happy','late_scene'):
-            rig=json.loads((ROOT/'assets/chiikawa/animation_sources'/kind/'rig.json').read_text(encoding='utf-8'))
+            rig=json.loads((ROOT/'resource/animation_sources'/kind/'rig.json').read_text(encoding='utf-8'))
             for clip in ('idle','interact','happy'):
                 for phase in (np.pi/2,np.pi,3*np.pi/2):
                     dx,dy=field(rig,phase,clip)

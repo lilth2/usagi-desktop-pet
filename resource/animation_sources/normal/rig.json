@@ -1,0 +1,103 @@
+{
+  "face": [
+    160,
+    190,
+    52,
+    33
+  ],
+  "fixed_props": [
+    [
+      60,
+      60,
+      270,
+      153
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        160,
+        246
+      ],
+      "radius": [
+        34,
+        19
+      ],
+      "idle": 0.8,
+      "interact": 1.0,
+      "happy": 1.3,
+      "walk": 0.5
+    },
+    {
+      "name": "arm-left",
+      "center": [
+        104,
+        231
+      ],
+      "radius": [
+        12,
+        13
+      ],
+      "idle": 0.05,
+      "interact": 1.4,
+      "happy": 2.0,
+      "pivot": [
+        118,
+        223
+      ]
+    },
+    {
+      "name": "arm-right",
+      "center": [
+        206,
+        231
+      ],
+      "radius": [
+        12,
+        13
+      ],
+      "idle": 0.05,
+      "interact": 2.0,
+      "happy": 2.0,
+      "pivot": [
+        199,
+        221
+      ]
+    },
+    {
+      "name": "foot-left",
+      "center": [
+        145,
+        267
+      ],
+      "radius": [
+        9,
+        9
+      ],
+      "idle": 0,
+      "interact": 0,
+      "happy": 0,
+      "walk": 1.6
+    },
+    {
+      "name": "foot-right",
+      "center": [
+        176,
+        274
+      ],
+      "radius": [
+        8,
+        7
+      ],
+      "idle": 0,
+      "interact": 0,
+      "happy": 0,
+      "walk": 1.6
+    }
+  ],
+  "source": "resource/runtime/normal.png",
+  "source_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

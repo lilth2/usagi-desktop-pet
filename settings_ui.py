@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import (QDialog,QVBoxLayout,QFormLayout,QWidget,QTabWidget,
  QLabel,QScrollArea,QMessageBox,QPushButton,QHBoxLayout,QComboBox,QLineEdit,QSpinBox)
 from theme import DIALOG_STYLE
 from schedule import validate
+from character_assets import CHARACTER_ASSETS
 
 
 class SettingsDialog(QDialog):
@@ -35,14 +36,14 @@ class SettingsDialog(QDialog):
         appearance=QWidget(); f=QFormLayout(appearance)
         for key,label in [('nap_start','午睡开始'),('nap_end','午睡结束'),('sleep_start','夜间睡眠开始'),('sleep_end','夜间睡眠结束'),('evening_start','晚间清醒开始')]:
             t=QTimeEdit(QTime.fromString(pet._store.data[key],'HH:mm')); t.setDisplayFormat('HH:mm'); self.times[key]=t; f.addRow(label,t)
-        note=QLabel('启动选图优先级：睡觉 > 晚间 > 普通。启动后双击及五分钟轮播均可展示全部7张，时间变化不强制改图。')
+        note=QLabel(f'启动选图优先级：睡觉 > 晚间 > 普通。启动后双击及五分钟轮播均可展示清单中的全部{len(CHARACTER_ASSETS)}张新图，时间变化不强制改图。')
         note.setWordWrap(True); f.addRow(note)
         tabs.addTab(appearance,'外观时间')
         self.variant=QComboBox()
-        for label,value in [('按日期选择深夜初始图','rotate'),('1.png · 躺着看手机','late'),('7.png · 夜景背影','late_scene')]:
+        for label,value in [('按日期选择深夜初始图','rotate')] + [(a['label'],a['id']) for a in CHARACTER_ASSETS if a['rule']=='late']:
             self.variant.addItem(label,value)
         self.variant.setCurrentIndex(max(0,self.variant.findData(pet._store.data['late_variant'])))
-        f.addRow('深夜初始偏好（轮播含全部合规图片）',self.variant)
+        f.addRow('深夜初始偏好（轮播含全部新图）',self.variant)
         greetings=QWidget(); gl=QVBoxLayout(greetings)
         hint=QLabel('时段包含开始、不包含结束，需覆盖全天且不重叠。\n主文案与辅助文案交替轮播；多条辅助文案用「｜」分隔，原文保留。')
         hint.setWordWrap(True); gl.addWidget(hint)

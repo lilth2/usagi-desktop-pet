@@ -1,0 +1,33 @@
+{
+  "asset_version": "1.0.2",
+  "success": true,
+  "periodic": [
+    {
+      "elapsed": 300.44,
+      "asset_id": "office",
+      "greeting_visible": true
+    },
+    {
+      "elapsed": 601.3,
+      "asset_id": "desktop",
+      "greeting_visible": true
+    },
+    {
+      "elapsed": 902.16,
+      "asset_id": "happy",
+      "greeting_visible": true
+    }
+  ],
+  "checks": {
+    "double_click_complete_round": true,
+    "bubble_events_do_not_switch_or_reset": true,
+    "drag_no_switch": true,
+    "bubble_follows": true,
+    "reminder_queue": true,
+    "three_real_five_minute_cycles": true,
+    "greeting_bubble_active_at_cycle": true
+  },
+  "private_settings_accessed": false,
+  "test_config": "isolated; appearance off; DND off; real 300-second interval",
+  "elapsed_seconds": 915.0
+}

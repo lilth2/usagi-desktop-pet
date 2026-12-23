@@ -1,0 +1,50 @@
+{
+  "face": [
+    213,
+    184,
+    18,
+    26
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      158
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        155,
+        232
+      ],
+      "radius": [
+        37,
+        27
+      ],
+      "idle": 0.7,
+      "interact": 0.9,
+      "happy": 1.0
+    },
+    {
+      "name": "tail",
+      "center": [
+        137,
+        267
+      ],
+      "radius": [
+        12,
+        10
+      ],
+      "idle": 0.2,
+      "interact": 0.5,
+      "happy": 0.5
+    }
+  ],
+  "source": "resource/runtime/late_scene.png",
+  "source_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

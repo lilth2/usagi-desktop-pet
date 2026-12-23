@@ -1,10 +1,7 @@
 """Shared Chiikawa palette and resources (no legacy-character fallback)."""
-import sys
-from pathlib import Path
+from character_assets import BASE, ASSETS, resource
 
 NAME = '吉伊卡哇'
-BASE = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
-ASSETS = BASE / 'assets' / 'chiikawa' / 'processed'
 INK = '#59464d'
 PINK = '#f6dce5'
 CREAM = '#fffaf2'
@@ -27,10 +24,6 @@ QTableWidget::item:selected { background:#f6dce5; color:#59464d; }
 QHeaderView::section { background:#fff0f3; color:#59464d; padding:6px; }
 '''
 
-
-def resource(kind):
-    path = ASSETS / f'{kind}.png'
-    return path if path.is_file() else ASSETS / 'normal.png'
 
 MENU_STYLE = '\n            QMenu {\n                background-color: #fffaf5; color: #59464d;\n                border: 1px solid #d5b5bf; border-radius: 10px;\n                padding: 5px 4px; font-family: "Microsoft YaHei UI";\n                font-size: 11px;\n            }\n            QMenu::item { padding: 6px 10px 6px 22px; margin: 1px 2px;\n                border-radius: 6px; background: transparent; }\n            QMenu::item:selected { background: #f6dce5; color: #59464d; }\n            QMenu::item:disabled { color:#9c8c91; }\n            QMenu::separator { height: 1px; background: #ead5db; margin: 4px 9px; }\n            QMenu::indicator { width: 10px; height: 10px; margin-left: 5px;\n                border: 1px solid #c29ca9; border-radius: 5px; background: #fffdf9; }\n            QMenu::indicator:checked { background: #c787a0; border: 1px solid #946378; }\n            QLabel { background: transparent; border: none; color: #59464d; }\n        '
 

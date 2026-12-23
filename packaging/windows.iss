@@ -1,4 +1,4 @@
-#define AppVersion "1.0.1"
+#define AppVersion "1.0.2"
 [Setup]
 AppId={{D23FE866-3582-4542-A01A-61BB0702A413}
 AppName=吉伊卡哇桌宠
@@ -11,9 +11,9 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-OutputDir=..\deliverables
-OutputBaseFilename=ChiikawaPet-Windows-Setup
-SetupIconFile=..\assets\chiikawa\processed\icon.ico
+OutputDir=..\deliverables\1.02-new-art\windows
+OutputBaseFilename=ChiikawaPet-Windows-1.02-Setup
+SetupIconFile=..\resource\runtime\icon.ico
 UninstallDisplayIcon={app}\ChiikawaPet.exe
 Compression=lzma2
 SolidCompression=yes
@@ -30,7 +30,7 @@ Name: english; MessagesFile: "compiler:Default.isl"
 Name: desktopicon; Description: "创建桌面快捷方式"; Flags: unchecked
 
 [Files]
-Source: "..\dist\ChiikawaPet.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\deliverables\1.02-new-art\bin\ChiikawaPet.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "使用说明.html"; DestDir: "{app}"; Flags: ignoreversion
 Source: "使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
 

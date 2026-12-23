@@ -1,0 +1,236 @@
+{
+  "version": "1.0.2",
+  "default": "normal",
+  "assets": [
+    {
+      "id": "normal",
+      "label": "站立吉伊卡哇",
+      "rule": "ordinary",
+      "file": "normal.png",
+      "source": "微信图片_20261223173927_134_73.jpg",
+      "source_sha256": "2a6891c47c8e80d3636ad93765dc866aca1efb6388e4c26b2eb3d5a636f5e8df",
+      "hat": "already_present",
+      "cutout_sha256": "9f6734cd05f624e3199fee85276b144bf34c7c478d45230f36692be172761871",
+      "runtime_sha256": "4e897279afcc2f5a808d59c344fce7c142b8a651536e54aae7cb186ea6d966cd",
+      "registration": {
+        "head_box": [
+          356,
+          480,
+          875,
+          875
+        ],
+        "visible_bounds": [
+          356,
+          354,
+          950,
+          1054
+        ],
+        "scale": 0.2697495183044316,
+        "offset": [
+          90,
+          91
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "office",
+      "label": "桌面电脑与键盘",
+      "rule": "ordinary",
+      "file": "office.png",
+      "source": "微信图片_20261223173928_135_73.jpg",
+      "source_sha256": "5612ab4044ae741291a9ec51fa7dc5f935602a84b9f9eec11dd4b1620b2a4d0b",
+      "hat": "already_present",
+      "cutout_sha256": "e227baa9c9a290b7b6435a72770056274f1ac2b028b90084fdf222803035a335",
+      "runtime_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3",
+      "registration": {
+        "head_box": [
+          405,
+          415,
+          978,
+          875
+        ],
+        "visible_bounds": [
+          130,
+          238,
+          1068,
+          1031
+        ],
+        "scale": 0.2443280977312391,
+        "offset": [
+          23,
+          86
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "desktop",
+      "label": "笔记本电脑",
+      "rule": "ordinary",
+      "file": "desktop.png",
+      "source": "微信图片_20261223173929_137_73.jpg",
+      "source_sha256": "8c29f210a56876b01082026603f2999222066627ddb85dc4d4c281aa85663c3e",
+      "hat": "already_present",
+      "cutout_sha256": "1ef22a4734fb6bd0a8ac33937aa07e9ed38bc53dabc676875c3081bc31cc71b2",
+      "runtime_sha256": "de84df37b08e145958b6e07d4a74c7ca510fe22797aa9d45b5200601c606e5ba",
+      "registration": {
+        "head_box": [
+          380,
+          590,
+          900,
+          983
+        ],
+        "visible_bounds": [
+          360,
+          350,
+          1023,
+          1057
+        ],
+        "scale": 0.2692307692307692,
+        "offset": [
+          85,
+          90
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "happy",
+      "label": "开心举手",
+      "rule": "ordinary",
+      "file": "happy.png",
+      "source": "微信图片_20261223173930_138_73.jpg",
+      "source_sha256": "50d9af26e0898782c195320594371c7d9a10fa0e89b28508d64768f8bbb70357",
+      "hat": "already_present",
+      "cutout_sha256": "64cd6511d0a41ccd5518ec694a8abf61446a54fb34cbf429d55b7e4b1c7724a2",
+      "runtime_sha256": "abd3c4637e19c8b61d52d7a7126d40219ca6e5706d212e2f1d86f97b52f0f243",
+      "registration": {
+        "head_box": [
+          372,
+          555,
+          875,
+          860
+        ],
+        "visible_bounds": [
+          366,
+          333,
+          1020,
+          1058
+        ],
+        "scale": 0.2783300198807157,
+        "offset": [
+          88,
+          78
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "late",
+      "label": "躺着看手机",
+      "rule": "late",
+      "file": "late.png",
+      "source": "微信图片_20261223173931_139_73.jpg",
+      "source_sha256": "1548f0b0f710455b73ab0e0573b750ea39f88eb86f293a9d470b69aef68aa2d8",
+      "hat": "already_present",
+      "cutout_sha256": "4dba1ad6d7083946df8ded96eacae43110d64795b9c26fa8b3e5113eaa9103bc",
+      "runtime_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810",
+      "registration": {
+        "head_box": [
+          420,
+          400,
+          1000,
+          880
+        ],
+        "visible_bounds": [
+          205,
+          140,
+          1171,
+          979
+        ],
+        "scale": 0.2413793103448276,
+        "offset": [
+          38,
+          77
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "late_scene",
+      "label": "背身吉伊卡哇",
+      "rule": "late",
+      "file": "late_scene.png",
+      "source": "微信图片_20261223173926_133_73.jpg",
+      "source_sha256": "62532a19d2acb7d4e303eee0b2341b1ebbc4c97d155ebfb9b212d56656aaf662",
+      "hat": "already_present",
+      "cutout_sha256": "9ea88b2f7578f07cb95a8523b22d7fec738ec9de3c63ae83495cc1c39cae3183",
+      "runtime_sha256": "ab061e6915056b8f677becc17e9601d8c1f448ab3a1d74f9ee89064f5f26d749",
+      "registration": {
+        "head_box": [
+          341,
+          470,
+          900,
+          900
+        ],
+        "visible_bounds": [
+          260,
+          388,
+          900,
+          1052
+        ],
+        "scale": 0.2504472271914132,
+        "offset": [
+          70,
+          114
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    },
+    {
+      "id": "sleep",
+      "label": "抱枕睡觉",
+      "rule": "sleep",
+      "file": "sleep.png",
+      "source": "微信图片_20261223173929_136_73.jpg",
+      "source_sha256": "26ce036a8c8cbdbfd58c70495e97866ea28ed36386c42201526ef307d6fb7b94",
+      "hat": "already_present",
+      "cutout_sha256": "33eb2dedfc6998b65a5348bb1ab7a7d7ea248b4c2d04d5157ef0124a3fb57dfe",
+      "runtime_sha256": "2a1a40629deaa59b0d956623cf47c4dda4b7db04ff24067ddae6b1b40d110694",
+      "registration": {
+        "head_box": [
+          450,
+          355,
+          1090,
+          780
+        ],
+        "visible_bounds": [
+          240,
+          158,
+          1248,
+          895
+        ],
+        "scale": 0.21875,
+        "offset": [
+          44,
+          119
+        ],
+        "baseline": 280,
+        "head_width": 140.0
+      }
+    }
+  ],
+  "canvas": [
+    320,
+    320
+  ],
+  "baseline": 280,
+  "motion_note": "new artwork only"
+}

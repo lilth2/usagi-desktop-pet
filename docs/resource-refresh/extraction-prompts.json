@@ -1,0 +1,42 @@
+{
+  "tool": "built-in image_gen; transparent_background=true",
+  "prompt_specification": "Use case: background-extraction. Extract the existing complete character, original Santa hat, expression and pose-related props from the supplied image. Remove only the outer white background and detached corner lettering. Preserve proportions, full body, ears, hands, feet and computer/keyboard/phone/pillow where present. No beautification, new limbs, hat changes, shadows or invented actions. Genuine RGBA transparency; white body and hat brim remain opaque.",
+  "inputs": [
+    {
+      "id": "normal",
+      "source": "resource/originals/微信图片_20261223173927_134_73.jpg",
+      "saved_cutout": "resource/cutouts/normal.png"
+    },
+    {
+      "id": "office",
+      "source": "resource/originals/微信图片_20261223173928_135_73.jpg",
+      "saved_cutout": "resource/cutouts/office.png"
+    },
+    {
+      "id": "desktop",
+      "source": "resource/originals/微信图片_20261223173929_137_73.jpg",
+      "saved_cutout": "resource/cutouts/desktop.png"
+    },
+    {
+      "id": "happy",
+      "source": "resource/originals/微信图片_20261223173930_138_73.jpg",
+      "saved_cutout": "resource/cutouts/happy.png"
+    },
+    {
+      "id": "late",
+      "source": "resource/originals/微信图片_20261223173931_139_73.jpg",
+      "saved_cutout": "resource/cutouts/late.png"
+    },
+    {
+      "id": "late_scene",
+      "source": "resource/originals/微信图片_20261223173926_133_73.jpg",
+      "saved_cutout": "resource/cutouts/late_scene.png"
+    },
+    {
+      "id": "sleep",
+      "source": "resource/originals/微信图片_20261223173929_136_73.jpg",
+      "saved_cutout": "resource/cutouts/sleep.png"
+    }
+  ],
+  "note": "Prompt specification summarizes the two equivalent invariant-preserving extraction prompts. Original JPGs retained. Runtime registration and mesh baking are separate deterministic development steps."
+}

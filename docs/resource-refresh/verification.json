@@ -1,0 +1,152 @@
+{
+  "asset_version": "1.0.2",
+  "assets_replaced": true,
+  "source_runtime_passed": true,
+  "windows_build_passed": true,
+  "windows_installed_passed": true,
+  "macos_verified": false,
+  "tests": {
+    "count": 87,
+    "passed": 87
+  },
+  "soak": {
+    "asset_version": "1.0.2",
+    "success": true,
+    "periodic": [
+      {
+        "elapsed": 300.44,
+        "asset_id": "office",
+        "greeting_visible": true
+      },
+      {
+        "elapsed": 601.3,
+        "asset_id": "desktop",
+        "greeting_visible": true
+      },
+      {
+        "elapsed": 902.16,
+        "asset_id": "happy",
+        "greeting_visible": true
+      }
+    ],
+    "checks": {
+      "double_click_complete_round": true,
+      "bubble_events_do_not_switch_or_reset": true,
+      "drag_no_switch": true,
+      "bubble_follows": true,
+      "reminder_queue": true,
+      "three_real_five_minute_cycles": true,
+      "greeting_bubble_active_at_cycle": true
+    },
+    "private_settings_accessed": false,
+    "test_config": "isolated; appearance off; DND off; real 300-second interval",
+    "elapsed_seconds": 915.0
+  },
+  "regression": [
+    {
+      "feature": "启动和退出",
+      "status": "通过",
+      "evidence": "源码窗口、构建版、安装后自检正常结束；菜单退出入口保留。"
+    },
+    {
+      "feature": "托盘和开机启动",
+      "status": "未实现",
+      "evidence": "原项目没有，未伪称保留。"
+    },
+    {
+      "feature": "透明背景和置顶",
+      "status": "通过",
+      "evidence": "七张RGBA、原生Qt属性、深浅/棋盘格预览及高DPI边缘检查。"
+    },
+    {
+      "feature": "用户缩放和鼠标穿透开关",
+      "status": "未实现",
+      "evidence": "只有原有抓起缩小与释放恢复；未添加新控制。"
+    },
+    {
+      "feature": "摸摸头和爱心",
+      "status": "通过",
+      "evidence": "准确原文、单/双击仲裁、爱心和气泡关闭隔离回归。"
+    },
+    {
+      "feature": "双击全新图轮播",
+      "status": "通过",
+      "evidence": "同轮不重复；清单驱动；另外验证1/2/8/13条清单与轮播。"
+    },
+    {
+      "feature": "拖拽、缩放恢复和散步",
+      "status": "通过",
+      "evidence": "原生Qt事件，拖拽不换图；释放恢复；左右30像素折返。"
+    },
+    {
+      "feature": "整图/身体/减少动画",
+      "status": "通过",
+      "evidence": "全部为新图集，来源SHA校验，局部运动、面部稳定、循环和2图集LRU测试；仅站姿步态。"
+    },
+    {
+      "feature": "问候、五分钟调度、睡眠免打扰",
+      "status": "通过",
+      "evidence": "四条原创逐字测试；时段边界/跨午夜/免打扰/休眠不补播逻辑测试；另915秒真实运行3周期。"
+    },
+    {
+      "feature": "离线关怀提醒",
+      "status": "通过",
+      "evidence": "空闲时间与关怀时钟、重要提醒队列及睡眠期间关怀测试。"
+    },
+    {
+      "feature": "通用任务定时管理",
+      "status": "未实现",
+      "evidence": "仅现有问候调度和活动关怀；不虚构任务/历史管理。"
+    },
+    {
+      "feature": "气泡跟随/关闭/滚动/不抢焦点",
+      "status": "通过",
+      "evidence": "点击双击隔离、跟随、长文本滚动、关闭不换图不重置时钟、边缘避让。"
+    },
+    {
+      "feature": "设置、保存、重新载入和旧字段兼容",
+      "status": "通过",
+      "evidence": "隔离配置验证未知字段、自定义文本/记录保留和备份，重读恢复；没有读取私人配置。"
+    },
+    {
+      "feature": "Windows缩放",
+      "status": "通过",
+      "evidence": "当前Qt DPR2.0，以及进程级DPR1.0/1.25/1.5/2.0/2.5/3.0/4.0分别28个边缘组合；未改系统设置。"
+    },
+    {
+      "feature": "真实多显示器与混合DPI切换",
+      "status": "本环境无法验证",
+      "evidence": "逻辑坐标代码保留，未用单屏/进程模拟冒充真实硬件。"
+    },
+    {
+      "feature": "真实硬件休眠/唤醒",
+      "status": "本环境无法验证",
+      "evidence": "仅时钟跳变、长间隔与窗口隐藏恢复逻辑测试。"
+    },
+    {
+      "feature": "AI聊天/停止生成/错误与历史",
+      "status": "未实现",
+      "evidence": "此前已移除，未恢复聊天或读取密钥、聊天记录。"
+    },
+    {
+      "feature": "Windows构建",
+      "status": "通过",
+      "evidence": "独立1.02目录；archive审计30个运行文件无旧图、旧帽、原始JPG或私人配置。"
+    },
+    {
+      "feature": "安装后运行与卸载",
+      "status": "通过",
+      "evidence": "实际新Setup隔离安装、自检、说明一致、卸载均退出0。"
+    },
+    {
+      "feature": "脱离源码运行",
+      "status": "通过",
+      "evidence": "将resource临时移开后，临时目录复制程序仍完整通过自检，随后恢复目录。"
+    },
+    {
+      "feature": "macOS1.02构建和运行",
+      "status": "本环境无法验证",
+      "evidence": "仅更新脚本与新资源路径，并做bash语法检查；旧1.01或前一帽子提交的CI结果不代表本版。"
+    }
+  ]
+}

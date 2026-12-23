@@ -1,0 +1,27 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "success": true,
+  "images": [
+    "office",
+    "desktop",
+    "happy",
+    "late",
+    "late_scene",
+    "sleep",
+    "normal"
+  ],
+  "independent_clock": true,
+  "pat_response": true,
+  "bubble_does_not_cover_pet": true,
+  "new_assets_only": true,
+  "asset_version": "1.0.2",
+  "manifest_sha256": "71019e4598d96f0cf5cdfb0db81c4801ffb79607d949367c782253cfbd393a6d",
+  "close_keeps_art": true,
+  "settings_open": true,
+  "idle_api_available": true,
+  "bubble_size": [
+    138,
+    67
+  ]
+}

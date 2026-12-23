@@ -2,9 +2,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 arch="${1:-arm64}"
-version="1.0.1"
-mkdir -p build/mac-icon.iconset deliverables
-source_image="assets/chiikawa/processed/normal.png"
+version="1.0.2"
+output="deliverables/1.02-new-art/macos-${arch}"
+mkdir -p build/mac-icon.iconset "$output"
+source_image="resource/runtime/normal.png"
 for size in 16 32 64 128 256 512; do
   sips -z "$size" "$size" "$source_image" --out "build/mac-icon.iconset/icon_${size}x${size}.png" >/dev/null
   double=$((size*2))
@@ -12,12 +13,13 @@ for size in 16 32 64 128 256 512; do
 done
 iconutil -c icns build/mac-icon.iconset -o build/ChiikawaPet.icns
 python -m PyInstaller --noconfirm --clean --onedir --windowed \
+  --distpath "build/1.02-new-art/mac-dist" --workpath "build/1.02-new-art/mac-work" \
   --name ChiikawaPet --target-architecture "$arch" \
   --osx-bundle-identifier com.lilth2.chiikawapet \
   --icon build/ChiikawaPet.icns \
-  --add-data 'assets/chiikawa/processed:assets/chiikawa/processed' \
+  --add-data 'resource/runtime:resource/runtime' \
   desktop_pet.py
-bundle="dist/ChiikawaPet.app"
+bundle="build/1.02-new-art/mac-dist/ChiikawaPet.app"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" "$bundle/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Add :LSMinimumSystemVersion string 11.0' "$bundle/Contents/Info.plist" || \
   /usr/libexec/PlistBuddy -c 'Set :LSMinimumSystemVersion 11.0' "$bundle/Contents/Info.plist"
@@ -28,14 +30,14 @@ cp packaging/使用说明.txt "$bundle/Contents/Resources/使用说明.txt"
 # a Developer ID signature/notarization; the user guide explains first launch.
 codesign --force --deep --sign - "$bundle"
 codesign --verify --deep --strict --verbose=2 "$bundle"
-python packaging/run_package_check.py "$bundle/Contents/MacOS/ChiikawaPet" "deliverables/macos-${arch}-check.json"
-python -c "import json; assert json.load(open('deliverables/macos-${arch}-check.json'))['success']"
-stage="build/ChiikawaPet-macOS-${arch}"
+python packaging/run_package_check.py "$bundle/Contents/MacOS/ChiikawaPet" "$output/macos-${arch}-check.json"
+python -c "import json; assert json.load(open('$output/macos-${arch}-check.json'))['success']"
+stage="build/1.02-new-art/ChiikawaPet-macOS-${arch}"
 mkdir -p "$stage"
 ditto "$bundle" "$stage/ChiikawaPet.app"
 cp packaging/使用说明.html packaging/使用说明.txt "$stage/"
 ln -s /Applications "$stage/Applications"
 hdiutil create -volname '吉伊卡哇桌宠' -srcfolder "$stage" -ov -format UDZO \
-  "deliverables/ChiikawaPet-macOS-${arch}.dmg"
-ditto -c -k --sequesterRsrc --keepParent "$stage" "deliverables/ChiikawaPet-macOS-${arch}.zip"
-shasum -a 256 deliverables/ChiikawaPet-macOS-* > "deliverables/macOS-${arch}-SHA256.txt"
+  "$output/ChiikawaPet-macOS-${arch}-1.02.dmg"
+ditto -c -k --sequesterRsrc --keepParent "$stage" "$output/ChiikawaPet-macOS-${arch}-1.02.zip"
+shasum -a 256 "$output"/ChiikawaPet-macOS-* > "$output/macOS-${arch}-SHA256.txt"

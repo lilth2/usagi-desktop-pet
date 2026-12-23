@@ -1,0 +1,48 @@
+{
+  "face": [
+    166,
+    207,
+    50,
+    37
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      160
+    ],
+    [
+      107,
+      210,
+      155,
+      248
+    ],
+    [
+      40,
+      260,
+      235,
+      283
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        224,
+        247
+      ],
+      "radius": [
+        18,
+        19
+      ],
+      "idle": 0.6,
+      "interact": 0.8,
+      "happy": 0.8
+    }
+  ],
+  "source": "resource/runtime/late.png",
+  "source_sha256": "6b43ce34d6216d76c31f60d96995d84564ab5514b57575b7ea232c1e32a15810",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}

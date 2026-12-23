@@ -89,7 +89,7 @@ class RotationTests(unittest.TestCase):
         self.assertEqual(json.loads(self.path.with_suffix('.json.bak').read_text(encoding='utf-8')), raw)
 
     def test_one_two_and_all_asset_rounds(self):
-        for count in (1, 2, 4, 6, 7):
+        for count in (1, 2, 4, 6, 7, 8, 13):
             allowed = tuple(str(i) for i in range(count))
             rotation = ImageRotation()
             current = None

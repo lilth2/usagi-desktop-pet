@@ -1,0 +1,66 @@
+{
+  "face": [
+    150,
+    190,
+    49,
+    26
+  ],
+  "fixed_props": [
+    [
+      0,
+      0,
+      310,
+      156
+    ],
+    [
+      0,
+      182,
+      107,
+      285
+    ],
+    [
+      107,
+      239,
+      192,
+      279
+    ]
+  ],
+  "regions": [
+    {
+      "name": "torso",
+      "center": [
+        211,
+        235
+      ],
+      "radius": [
+        16,
+        20
+      ],
+      "idle": 0.7,
+      "interact": 1.0,
+      "happy": 1.0
+    },
+    {
+      "name": "arm-right",
+      "center": [
+        194,
+        248
+      ],
+      "radius": [
+        11,
+        9
+      ],
+      "idle": 0.05,
+      "interact": 1.0,
+      "happy": 1.3,
+      "pivot": [
+        206,
+        240
+      ]
+    }
+  ],
+  "source": "resource/runtime/office.png",
+  "source_sha256": "34104b814a2d0ada502ef4fdf429fe06872c28bc6d08d2f6f6ddaecf2001e9e3",
+  "method": "continuous local mesh; new-image coordinates",
+  "supplemented_body": false
+}
