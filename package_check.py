@@ -28,6 +28,12 @@ def run(app):
     def check():
         try:
             assert len(pet._pixmaps)==7 and all(not p.isNull() for p in pet._pixmaps.values())
+            assert not pet._costume.hat.isNull()
+            for pixmap in pet._pixmaps.values():
+                image=pixmap.toImage()
+                assert any(image.pixelColor(x,y).red()>150 and image.pixelColor(x,y).green()<60
+                           and image.pixelColor(x,y).blue()<80 and image.pixelColor(x,y).alpha()>200
+                           for y in range(20,210,4) for x in range(90,250,4))
             pet._refresh_schedule()
             deadline=pet._schedule.next_due
             step=pet._schedule.text_step
@@ -62,7 +68,7 @@ def run(app):
             if sys.platform in ('win32','darwin'):
                 assert idle is not None and idle>=0,'OS idle-time API unavailable'
             result.update(success=True,images=seen,independent_clock=True,pat_response=True,
-                          bubble_does_not_cover_pet=True,
+                          bubble_does_not_cover_pet=True,santa_hat_all_seven=True,
                           close_keeps_art=True,settings_open=True,idle_api_available=idle is not None,
                           bubble_size=[pet._care_bubble.width(),pet._care_bubble.height()])
         except Exception:

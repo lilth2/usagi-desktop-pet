@@ -15,6 +15,7 @@ from pet_menu import PetMenu
 from theme import NAME, resource, ASSETS
 from schedule import SettingsStore, Schedule
 from body_animation import BodyAnimations
+from costume import SantaCostume
 from companion_config import CHARACTER_ASSETS, ImageRotation
 
 from PyQt5.QtWidgets import QApplication, QMainWindow, QAction
@@ -137,6 +138,7 @@ class DesktopPetWindow(QMainWindow):
         self._manual_sprite = self._schedule.initial_asset()
         self._image_rotation = ImageRotation()
         self._body_animations = BodyAnimations()
+        self._costume = SantaCostume()
         self._gesture_started = 0
         self._gesture_clip = 'interact'
         self._pat_started = None
@@ -314,7 +316,7 @@ class DesktopPetWindow(QMainWindow):
                 pixmap = QPixmap(str(resource('normal')))
             if pixmap.isNull():
                 raise RuntimeError('普通吉伊卡哇素材缺失，无法启动：' + str(resource('normal')))
-            self._pixmaps[kind] = pixmap
+            self._pixmaps[kind] = self._costume.decorate(pixmap,kind)
         self._pixmap_idle = self._pixmaps['normal']
         # Keep state hooks compatible; no legacy GIFs are loaded.
         self._movie_walk = None
@@ -342,7 +344,7 @@ class DesktopPetWindow(QMainWindow):
         else:
             clip = 'walk' if self._state == PetState.WALK and self._body_animations.metadata(kind,'walk') else 'idle'
             frame = self._body_animations.frame(kind,clip,time.monotonic()-self._animation_started)
-        return frame if frame is not None else self._current_pixmap()
+        return self._costume.decorate(frame,kind) if frame is not None else self._current_pixmap()
 
     def mouseDoubleClickEvent(self, event):
         if event.button() != Qt.LeftButton:
