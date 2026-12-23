@@ -38,5 +38,24 @@
       "saved_cutout": "resource/cutouts/sleep.png"
     }
   ],
-  "note": "Prompt specification summarizes the two equivalent invariant-preserving extraction prompts. Original JPGs retained. Runtime registration and mesh baking are separate deterministic development steps."
+  "note": "Exact prompt set recorded. Built-in image_gen, referenced_image_paths per target, transparent_background=true; outputs copied to workspace.",
+  "prompt_groups": [
+    {
+      "asset_ids": [
+        "normal",
+        "late",
+        "sleep"
+      ],
+      "prompt": "Use case: background-extraction. Edit target: the single attached user image. Create an exact transparent cutout for a desktop-pet sprite. Remove only the outer white background and detached bottom-corner text; output genuine RGBA transparency, no white or checkerboard background. Preserve this exact Chiikawa character, original Santa hat, facial expression, body outline, posture, drawing quality and all pose-related props (phone, pillow, blanket, computer or keyboard if present). Preserve original proportions and original pose. Do not redraw, beautify, sharpen, add limbs, change the hat, change facial features, add shadows or invent any motion. White character and white hat brim must remain opaque. Include the entire subject, hat pompom, ears, hands, feet and props with safe transparent margin. This is extraction only, not a new illustration."
+    },
+    {
+      "asset_ids": [
+        "late_scene",
+        "office",
+        "desktop",
+        "happy"
+      ],
+      "prompt": "Use case: background-extraction. Edit target: this single attached image supplied by the user, NOT a style reference. Extract its existing complete character with the existing Santa hat and original pose-related props. Remove only white background and detached bottom-corner lettering. Produce real RGBA transparency, including outside the figure and genuine gaps between detached shapes. Preserve the user's exact original facial expression, drawing style, posture, color, hat orientation, complete body outline, ears, hands, feet and all existing props. For computer poses preserve the entire monitor or laptop, keyboard, stand and visible hands; do not invent hidden body parts. For the rear-facing pose preserve the rear view, side blush and tail; do not turn toward viewer. Do not redraw, beautify, sharpen, change expression, alter proportions, add elements, change hat or add shadows. White body and white hat brim remain opaque. Extraction only, safely framed with transparent margins."
+    }
+  ]
 }

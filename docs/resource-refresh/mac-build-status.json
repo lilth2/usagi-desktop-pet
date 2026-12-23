@@ -1,0 +1,8 @@
+{
+  "source_commit": "c07fb4fd8c957071ae26fa93dad2360837b571b6",
+  "coordinator_url": "https://github.com/lilth2/usagi-desktop-pet/actions/runs/51338681139",
+  "coordinator_status": "in_progress",
+  "requested_runner": "macos-15-intel",
+  "macos_build_verified": false,
+  "note": "Coordinator started for the 1.02 source commit; no native build success is claimed."
+}
