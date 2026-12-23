@@ -70,3 +70,5 @@ Mac：~/Library/Application Support/ChiikawaPet/settings.json
 有两个桌宠：退出旧版本，保留一个运行实例。不要同时打开便携版和安装版。
 本应用没有自由AI聊天、语音、云同步或开机自启动功能，不需要为此注册账号。
 程序问题与源码：https://github.com/lilth2/usagi-desktop-pet
+
+圣诞帽装扮：七种姿势均佩戴独立透明圣诞帽，角色、动作、道具和设置保留，帽子不覆盖五官和耳朵。
